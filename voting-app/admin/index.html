@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voting Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <!-- Dynamic animated background -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <div class="dashboard-container">
+      <header>
+        <h1>Voting Dashboard</h1>
+        <a href="/" class="back-link">← Back to Voting</a>
+      </header>
+
+      <div class="stats-grid" id="stats-container">
+        <!-- Stats populated dynamically -->
+      </div>
+
+      <div class="votes-panel">
+        <div class="panel-header">
+          <h2>All Votes</h2>
+          <span id="total-count" class="badge">0</span>
+        </div>
+        
+        <table class="votes-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Date</th>
+              <th>Current Vote</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="votes-list">
+            <!-- List goes here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

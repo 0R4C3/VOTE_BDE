@@ -1,5 +1,5 @@
 import { kv } from '@vercel/kv';
-import allowedEmails from '../data/emails.json' with { type: 'json' };
+import { allowedEmails } from './emails.js';
 
 const optionsInfo = {
   '1': { title: 'The Bees', icon: '🐝' },
@@ -20,20 +20,24 @@ export default async function handler(req, res) {
     if (!email || !vote || !optionsInfo[vote]) return res.status(400).json({ error: 'Data invalid' });
     const loweredEmail = email.toLowerCase().trim();
 
+    // Vérification via le module JS importé
     if (!allowedEmails.includes(loweredEmail)) return res.status(403).json({ error: 'mail invalid' });
 
-    // Check if already voted
+    // Test de connexion KV
+    if (!process.env.KV_URL) {
+      return res.status(500).json({ error: "KV Store non détecté. Connecte Redis dans l'onglet Storage sur Vercel." });
+    }
+
     const existingVote = await kv.get(`vote:${loweredEmail}`);
     if (existingVote) return res.status(409).json({ error: 'Vous avez déjà voté.' });
 
-    // Store the vote
     const voteData = { email: loweredEmail, option: vote, timestamp: Date.now() };
     await kv.set(`vote:${loweredEmail}`, JSON.stringify(voteData));
     await kv.lpush('votes:list', JSON.stringify(voteData));
 
-    return res.status(200).json({ success: true, message: 'Vote registered' });
+    return res.status(200).json({ success: true });
   } catch (err) {
     console.error('Vote error:', err);
-    return res.status(500).json({ error: 'Internal server error' });
+    return res.status(500).json({ error: 'Erreur Serveur: ' + err.message });
   }
 }
