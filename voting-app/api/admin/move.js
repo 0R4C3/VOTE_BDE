@@ -1,9 +1,9 @@
 import { kv } from '@vercel/kv';
 
 const optionsInfo = {
-  '1': { title: 'Option 1 (Space Explorer)', icon: '🚀' },
-  '2': { title: 'Option 2 (Magic Crystal)', icon: '🔮' },
-  '3': { title: 'Option 3 (Ocean Wave)', icon: '🌊' }
+  '1': { title: 'The Bees', icon: '🐝' },
+  '2': { title: 'Olympus', icon: '🏛️' },
+  '3': { title: 'Vote Blanc', icon: '⚪' }
 };
 
 export default async function handler(req, res) {
