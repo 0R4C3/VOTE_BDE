@@ -1,0 +1,19 @@
+{
+  "name": "voting-app",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "BDE Voting App - deployable on Vercel",
+  "devDependencies": {
+    "vite": "^8.0.3"
+  },
+  "dependencies": {
+    "@vercel/kv": "^3.0.0"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Voting App</title>
+    <!-- Use standard SEO best practices: -->
+    <meta name="description" content="A simple, elegant voting application where you can cast your vote easily." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- State 1: Email Input -->
+      <div id="email-step" class="step active">
+        <div class="icon-wrapper">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        </div>
+        <h1>Welcome</h1>
+        <p>Please enter your email to start voting</p>
+        <form id="email-form">
+          <input type="email" id="email-input" placeholder="name@example.com" required />
+          <button type="submit" class="primary-btn">Continue</button>
+        </form>
+      </div>
+
+      <!-- State 2: Voting Options -->
+      <div id="vote-step" class="step">
+        <div class="icon-wrapper">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+        </div>
+        <h1>Choose an option</h1>
+        <p>Select your favorite below</p>
+        <div class="options-container">
+          <button class="option-card" data-value="1" id="option-1">
+            <span class="option-icon">🚀</span>
+            <span class="option-title">Option 1</span>
+            <span class="option-desc">Space Explorer</span>
+          </button>
+          <button class="option-card" data-value="2" id="option-2">
+            <span class="option-icon">🔮</span>
+            <span class="option-title">Option 2</span>
+            <span class="option-desc">Magic Crystal</span>
+          </button>
+          <button class="option-card" data-value="3" id="option-3">
+            <span class="option-icon">🌊</span>
+            <span class="option-title">Option 3</span>
+            <span class="option-desc">Ocean Wave</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- State 3: Success Message -->
+      <div id="success-step" class="step">
+        <div class="icon-wrapper success-icon">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <h1>Vote Casted!</h1>
+        <p>Thank you <strong id="user-display"></strong> for participating. Your vote has been recorded securely.</p>
+        <button id="reset-btn" class="secondary-btn">Vote Again</button>
+      </div>
+    </div>
+    
+    <!-- Background dynamic elements -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
