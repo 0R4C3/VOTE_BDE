@@ -11,20 +11,13 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-
-  if (req.method !== 'GET') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
   try {
-    // Get all votes from the list
     const rawVotes = await kv.lrange('votes:list', 0, -1);
     const votes = rawVotes.map(v => typeof v === 'string' ? JSON.parse(v) : v);
 
-    // Calculate stats
     const stats = { '1': 0, '2': 0, '3': 0 };
     votes.forEach(v => {
       if (stats[v.option] !== undefined) stats[v.option]++;

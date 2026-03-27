@@ -180,21 +180,19 @@ td {
   border: 1px solid var(--panel-border);
 }
 
-select {
-  background: rgba(15, 23, 42, 0.8);
-  color: white;
-  border: 1px solid var(--panel-border);
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  outline: none;
+.status-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #10b981;
+  font-weight: 600;
+  font-size: 13px;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 6px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
-select:hover {
-  border-color: var(--primary);
-}
 
 .empty-state {
   text-align: center;

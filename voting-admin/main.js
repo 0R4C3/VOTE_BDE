@@ -51,13 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const date = new Date(v.timestamp).toLocaleString();
       const currentOpt = optionsInfo[v.option] || {title: 'Unknown', icon: '?'};
       
-      let selectHtml = `<select class="vote-modifier" data-email="${v.email}">`;
-      for (const [id, info] of Object.entries(optionsInfo)) {
-        const selected = (v.option === id) ? 'selected' : '';
-        selectHtml += `<option value="${id}" ${selected}>${info.title}</option>`;
-      }
-      selectHtml += `</select>`;
-
       tr.innerHTML = `
         <td><strong>${v.email}</strong></td>
         <td style="color: var(--text-muted); font-size: 13px;">${date}</td>
@@ -67,45 +60,11 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </td>
         <td>
-          ${selectHtml}
+           <span class="status-verified">✓ Enregistré</span>
         </td>
       `;
       votesList.appendChild(tr);
     });
-
-    // Attach listeners to new selects
-    document.querySelectorAll('.vote-modifier').forEach(sel => {
-      sel.addEventListener('change', async (e) => {
-        const email = e.target.getAttribute('data-email');
-        const newOption = e.target.value;
-        await modifyVote(email, newOption);
-      });
-    });
-  }
-
-  async function modifyVote(email, newOption) {
-    try {
-      const API_URL = import.meta.env.VITE_API_URL || '';
-      const res = await fetch(API_URL + '/api/admin/move', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ email, newOption })
-      });
-      const data = await res.json();
-      if (data.success) {
-        // Refresh directly
-        fetchStats();
-      } else {
-        alert('Failed to modify vote: ' + data.error);
-        fetchStats(); // revert select
-      }
-    } catch (e) {
-      console.error(e);
-      alert('Network error while modifying vote');
-      fetchStats();
-    }
   }
 
   // Initial load
