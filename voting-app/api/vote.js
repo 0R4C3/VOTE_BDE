@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { kv } from '@vercel/kv';
 import { allowedEmails } from './emails.js';
 
 const optionsInfo = {
@@ -6,11 +6,6 @@ const optionsInfo = {
   '2': { title: 'Olympus', icon: '🏛️' },
   '3': { title: 'Vote Blanc', icon: '⚪' }
 };
-
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -22,30 +17,28 @@ export default async function handler(req, res) {
 
   try {
     const { email, vote } = req.body;
-    if (!email || !vote || !optionsInfo[vote]) return res.status(400).json({ error: 'Data invalid' });
+    if (!email || !vote || !optionsInfo[vote]) return res.status(400).json({ error: 'Données invalides' });
     const loweredEmail = email.toLowerCase().trim();
 
-    if (!allowedEmails.includes(loweredEmail)) return res.status(403).json({ error: 'mail invalid' });
+    // Vérification via la liste des emails (rapide et simple !)
+    if (!allowedEmails.includes(loweredEmail)) {
+      return res.status(403).json({ error: 'Ce mail n\'est pas autorisé à voter.' });
+    }
 
-    // Check if voter already in Supabase
-    const { data: existing, error: e1 } = await supabase
-      .from('votes')
-      .select('email')
-      .eq('email', loweredEmail)
-      .single();
+    // Vérification du doublon dans Redis
+    const existingVote = await kv.get(`vote:${loweredEmail}`);
+    if (existingVote) {
+      return res.status(409).json({ error: 'Vous avez déjà voté.' });
+    }
 
-    if (existing) return res.status(409).json({ error: 'Vous avez déjà voté.' });
-
-    // Insert vote in Supabase
-    const { error: e2 } = await supabase
-      .from('votes')
-      .insert([{ email: loweredEmail, option: vote, timestamp: new Date().toISOString() }]);
-
-    if (e2) throw e2;
+    // Enregistrement du vote
+    const voteData = { email: loweredEmail, option: vote, timestamp: Date.now() };
+    await kv.set(`vote:${loweredEmail}`, JSON.stringify(voteData));
+    await kv.lpush('votes:list', JSON.stringify(voteData));
 
     return res.status(200).json({ success: true });
   } catch (err) {
-    console.error('Supabase error:', err);
-    return res.status(500).json({ error: 'Erreur Supabase: ' + err.message });
+    console.error('Redis error:', err);
+    return res.status(500).json({ error: 'Erreur Serveur: ' + err.message });
   }
 }
